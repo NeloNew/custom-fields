@@ -37,6 +37,7 @@ class CustomFieldsMigrator implements CustomsFieldsMigrators
     {
         $this->customField = CustomFields::newCustomFieldModel()
             ->query()
+            ->with(['tenant', 'section', 'options'])
             ->forMorphEntity((Entities::getEntity($model)?->getAlias()) ?? $model)
             ->where('code', $code)
             ->firstOrFail();
